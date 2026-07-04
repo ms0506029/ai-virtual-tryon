@@ -1,13 +1,13 @@
-# AI Virtual Try-On — Production Module
+# AI Virtual Try-On — Full-Stack Production Module
 
 > A production AI virtual try-on feature: customer selfie + garment image → photorealistic composited try-on image, built on Google's Gemini image model with a cost-aware retry queue, concurrency guards, per-user quota, and an analytics dashboard.
 >
 > 顧客自拍 ＋ 商品圖 → 由 Gemini 影像模型合成「真人試穿」圖。內含成本感知重試佇列、並發守衛、每人額度控管與後台分析儀表板。
 
 > ℹ️ **About this repo / 關於本倉庫**
-> These are the **core extracted modules** of a virtual try-on feature shipped inside a larger cross-border fashion e-commerce platform (Next.js 15 + Payload CMS 3 + MongoDB, iOS app via Capacitor). It is a **read-only code showcase**, not a standalone runnable app — internal `@/...` imports resolve inside the parent application. Client identifiers and secrets have been removed; all credentials load from environment variables.
+> These are the **core extracted modules** of a virtual try-on feature shipped inside a larger cross-border fashion e-commerce platform (Next.js 15 + Payload CMS 3 + MongoDB, iOS app via Capacitor). This showcase spans **both the React UI layer and the backend pipeline** (full-stack). It is a **read-only code showcase**, not a standalone runnable app — internal `@/...` imports resolve inside the parent application. Client identifiers and secrets have been removed; all credentials load from environment variables.
 >
-> 這是某跨境時尚電商平台（Next.js 15 + Payload CMS 3 + MongoDB，iOS App 以 Capacitor 打包）中「虛擬試穿」功能的**核心模組抽取**，作為**唯讀程式展示**，非可獨立執行的 App。已移除客戶識別資訊與密鑰，所有憑證皆由環境變數載入。
+> 這是某跨境時尚電商平台（Next.js 15 + Payload CMS 3 + MongoDB，iOS App 以 Capacitor 打包）中「虛擬試穿」功能的**核心模組抽取**，涵蓋**前端 React UI ＋ 後端管線（全端）**，作為**唯讀程式展示**，非可獨立執行的 App。已移除客戶識別資訊與密鑰，所有憑證皆由環境變數載入。
 
 ---
 
@@ -87,6 +87,15 @@ These are the parts that matter in production, not in a demo:
 | `src/lib/try-on/types.ts` · `variant-display.ts` | Shared types & display helpers |
 | `src/collections/TryOnJobs.ts` | Payload collection (job records / status) |
 | `src/app/api/tryon-analytics/route.ts` | Analytics ingestion endpoint |
+
+### Frontend (UI layer) / 前端 UI 層
+| File | Responsibility / 役割・職責 |
+|---|---|
+| `src/components/try-on/SelfieUpload.tsx` · `SelfieManager.tsx` · `CurrentSelfieRow.tsx` | 自撮りのアップロード・管理 UI / 自拍上傳・管理 |
+| `src/components/try-on/OutfitTray.tsx` · `OutfitTrayProvider.tsx` · `AddToOutfitTrayButton.tsx` · `OutfitTrayTrigger.tsx` | 「試着カゴ」の状態管理（Context Provider）と UI / 「試穿籃」狀態管理與 UI |
+| `src/components/try-on/TryOnButton.tsx` · `FittingRoomGrid.tsx` | 試着トリガーと結果グリッド / 觸發試穿與結果格狀展示 |
+| `src/components/try-on/TryOnResultViewer.tsx` | 生成結果ビューア / 生成結果檢視 |
+| `src/components/try-on/TryOnQuotaBadge.tsx` · `AiTryOnReminder.tsx` | 残額バッジ・導線 / 額度徽章・提示 |
 
 ---
 
